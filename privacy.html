@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Ripora Privacy Policy</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: #0a122a; color: #dbe1ff; line-height: 1.6; }
+    h1, h2, h3 { color: #f5c451; }
+    h2 { margin-top: 1.75em; }
+    h3 { margin-top: 1.25em; color: #ffd98a; }
+    a { color: #7fd5ff; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    ul, ol { padding-left: 1.25em; }
+    li { margin: 0.35em 0; }
+    code { background: rgba(255,255,255,0.08); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.92em; }
+    .path { background: rgba(127,213,255,0.08); border-left: 3px solid #7fd5ff; padding: 10px 14px; margin: 10px 0 16px; border-radius: 0 8px 8px 0; }
+    .muted { color: #9aa6c7; font-size: 0.95em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Privacy Policy</h1>
+    <p class="muted">Last updated: December 15, 2026</p>
+    <p>Ripora (“we”, “the app”) is an iOS application that helps families record show editions, viewer participation, watch spans, and catch-up segments so you can compute a shared resume point. Ripora is designed as a <strong>local-first</strong> tool: watch history and notes are stored on your device. This Privacy Policy explains what information the app handles, why it is handled, and the <strong>complete in-app feature paths</strong> where collection or access may occur.</p>
+    <p>This Policy applies to the Ripora iOS app (Bundle ID <code>com.ripora.app</code>). Opening this page inside the app uses an in-app browser (WKWebView). Opening the same URL outside the app uses Safari or another browser you choose.</p>
+
+    <h2>1. Summary</h2>
+    <ul>
+      <li>We do <strong>not</strong> operate a Ripora cloud account server that syncs your private watch history.</li>
+      <li>Display name, username, watch spans, catch-up ranges, notes, coin balance, unlock flags, and appearance preferences are stored <strong>locally</strong> (primarily via on-device storage such as UserDefaults and temporary files).</li>
+      <li>Camera, Photo Library, Microphone, and Speech Recognition are requested <strong>only when you tap the related control</strong>, not at first launch for those media features.</li>
+      <li>Optional consumable coin packs are processed by <strong>Apple StoreKit / In-App Purchase</strong>. We do not receive your full payment card details.</li>
+      <li>Ripora does <strong>not</strong> use App Tracking Transparency advertising identifiers for cross-app tracking, and does not schedule push notifications after the optional system permission dialog.</li>
+    </ul>
+
+    <h2>2. Information we handle</h2>
+    <h3>2.1 Information you provide</h3>
+    <ul>
+      <li><strong>Guide / login profile</strong>: display name and username you enter, or a guest session with no account server.</li>
+      <li><strong>Show and edition notes</strong>: text you type or dictate about editions, remasters, or cut differences.</li>
+      <li><strong>Viewer and catch-up notes</strong>: text associated with catch-up spans or presence notes.</li>
+      <li><strong>Optional media</strong>: photos you take with the camera or pick from the library; short voice recordings; speech transcripts generated from microphone audio.</li>
+      <li><strong>Watch continuity data</strong>: viewer identifiers/aliases, episode ordinals, time ranges, resume/gap calculations derived from the spans you record.</li>
+    </ul>
+    <h3>2.2 Information created on device</h3>
+    <ul>
+      <li>Coin balance and which coin-gated insights you unlocked (for example Edition Insight or Family Sync Report).</li>
+      <li>Appearance preference (light / dark).</li>
+      <li>A local notifications preference toggle (UI only; the app does not schedule notification content).</li>
+      <li>Flags such as whether the system notification dialog was already shown, whether starter coins were seeded, and login/guest state.</li>
+      <li>StoreKit transaction identifiers processed locally so the same purchase is not credited twice.</li>
+    </ul>
+    <h3>2.3 Information we do not collect as a Ripora backend</h3>
+    <ul>
+      <li>We do not require email signup to a Ripora server.</li>
+      <li>We do not sell personal information.</li>
+      <li>We do not use third-party advertising SDKs for behavioral ads inside Ripora.</li>
+      <li>We do not request App Tracking Transparency for advertising tracking.</li>
+    </ul>
+
+    <h2>3. Complete functional paths (where access happens)</h2>
+    <p>The following paths describe how you reach each sensitive capability inside Ripora. Permission system dialogs appear only on the first use of that capability (or again if you previously denied access and later retry).</p>
+
+    <h3>3.1 Onboarding — Guide Login</h3>
+    <div class="path">
+      <strong>Path:</strong> Launch Ripora → Guide Login screen → enter Display name / Username → <em>Continue</em>, or tap <em>Continue as Guest</em>.
+    </div>
+    <ul>
+      <li>Stores local login state, display name, and username on device.</li>
+      <li>Legal links: tap <em>Terms of Use</em> or <em>Privacy Policy</em> in the consent text → opens this policy / terms inside an in-app WKWebView.</li>
+      <li>Does <strong>not</strong> request Camera, Photo Library, Microphone, or Speech Recognition on this screen.</li>
+    </ul>
+
+    <h3>3.2 Home tabs</h3>
+    <div class="path">
+      <strong>Path:</strong> After login/guest → Main home with tabs <em>Shows</em>, <em>Viewers</em>, <em>Resume</em>, <em>Profile</em>.
+    </div>
+    <ul>
+      <li>On first appearance of home, Ripora may show the <strong>iOS Notifications</strong> system dialog once. The app records that the dialog was shown. It does <strong>not</strong> set a notification center delegate to deliver ongoing pushes, and does not schedule local notification content for marketing.</li>
+      <li>Header coin balance → opens the Coin Store (see Purchases).</li>
+    </ul>
+
+    <h3>3.3 Shows tab — search dictation</h3>
+    <div class="path">
+      <strong>Path:</strong> Home → <em>Shows</em> tab → search field microphone control (<em>SpeechMic</em>).
+    </div>
+    <ul>
+      <li>Requests <strong>Microphone</strong>, then <strong>Speech Recognition</strong>, only when you tap the mic control.</li>
+      <li>Uses on-device audio capture and Apple’s Speech framework to fill the search field with text.</li>
+      <li>Audio for speech recognition may be processed by Apple according to Apple’s privacy terms for Speech Recognition; Ripora does not upload that audio to a separate Ripora server.</li>
+    </ul>
+
+    <h3>3.4 Shows tab — Edition Still Workshop (Camera / Photos / dictate)</h3>
+    <div class="path">
+      <strong>Path:</strong> Home → <em>Shows</em> → scroll to <em>Edition Still Workshop</em> → tap <em>Camera</em> or <em>Photo Library</em>, and/or the note field microphone → optionally <em>Save Edition Note</em>.
+    </div>
+    <ul>
+      <li><strong>Camera</strong>: requests Camera permission → presents the system camera picker → selected/edited still is shown in the local preview and kept for your on-device edition note workflow.</li>
+      <li><strong>Photo Library</strong>: requests Photo Library read/write (or limited library) → presents the system photo picker (PHPicker) → you choose an image for the local preview.</li>
+      <li><strong>Microphone + Speech</strong>: same pattern as search dictation, writing into the edition note field.</li>
+      <li>Edition notes may be saved locally (for example under a local key such as an edition note preference). They are not synced to a Ripora cloud.</li>
+    </ul>
+
+    <h3>3.5 Shows tab — coin-gated Edition Insight</h3>
+    <div class="path">
+      <strong>Path:</strong> Home → <em>Shows</em> → Edition Insight card → spend coins to unlock.
+    </div>
+    <ul>
+      <li>Uses the local coin wallet. If balance is insufficient, you can open the Coin Store.</li>
+      <li>Unlock state is stored on device. No additional personal data leaves the device for this unlock beyond Apple purchase flows if you buy coins.</li>
+    </ul>
+
+    <h3>3.6 Viewers tab — Catch-up editor dictation</h3>
+    <div class="path">
+      <strong>Path:</strong> Home → <em>Viewers</em> → open a catch-up / editor flow → note field microphone control.
+    </div>
+    <ul>
+      <li>Requests Microphone and Speech Recognition only when the mic control is tapped.</li>
+      <li>Catch-up spans (viewer, episode ordinal, time ranges) are saved locally and used to compute shared gaps / resume suggestions on device.</li>
+    </ul>
+
+    <h3>3.7 Viewers tab — coin-gated Family Sync Report</h3>
+    <div class="path">
+      <strong>Path:</strong> Home → <em>Viewers</em> → Family Sync Report / related unlock → spend coins.
+    </div>
+    <ul>
+      <li>Local coin spend and unlock flag only; report content is generated/shown on device from your recorded spans.</li>
+    </ul>
+
+    <h3>3.8 Resume tab</h3>
+    <div class="path">
+      <strong>Path:</strong> Home → <em>Resume</em> tab.
+    </div>
+    <ul>
+      <li>Displays resume / gap guidance derived from local watch and catch-up data.</li>
+      <li>Does not require Camera, Photo Library, Microphone, or Speech Recognition for basic resume viewing.</li>
+      <li>Bundled sample posters/videos may play locally from the app package; they are not downloaded from a Ripora account backend.</li>
+    </ul>
+
+    <h3>3.9 Session Media tools (Microphone / Camera / Photos / Speech)</h3>
+    <div class="path">
+      <strong>Path:</strong> Session Media screen → icon bar → <em>Microphone</em>, <em>Camera</em>, <em>Photo Library</em>, or <em>Speech</em>.
+    </div>
+    <ul>
+      <li><strong>Microphone</strong>: requests record permission → records a short local voice note (temporary audio file on device).</li>
+      <li><strong>Camera</strong>: requests camera → system camera picker → photo attached locally to the session preview.</li>
+      <li><strong>Photo Library</strong>: requests library access → PHPicker → image attached locally.</li>
+      <li><strong>Speech</strong>: requests Microphone then Speech Recognition → live transcript shown in the session transcript field.</li>
+      <li>Attachments remain on device unless you later choose a system share/export action outside Ripora’s server (Ripora does not operate a private media upload API).</li>
+    </ul>
+
+    <h3>3.10 Profile tab — settings, legal, delete</h3>
+    <div class="path">
+      <strong>Path:</strong> Home → <em>Profile</em>.
+    </div>
+    <ul>
+      <li><strong>Appearance</strong>: stores light/dark preference locally and applies it to the current window.</li>
+      <li><strong>Notifications toggle</strong>: local UI preference only; does not schedule notification payloads.</li>
+      <li><strong>About</strong>: on-device alert text.</li>
+      <li><strong>Support</strong>: opens your mail client to <code>mailto:support@ripora.app</code> (handled by iOS / your email provider, not a Ripora inbox SDK inside the app binary beyond the URL).</li>
+      <li><strong>Coin Store</strong>: see Purchases.</li>
+      <li><strong>Privacy Policy / Terms of Use</strong>: loads the static legal URLs in WKWebView.</li>
+      <li><strong>Sign Out</strong>: clears login state and returns to Guide Login.</li>
+      <li><strong>Delete Local Data</strong>: removes local coins, unlocks, notes, catch-up spans, appearance/notification prefs, and login state, then returns to Guide Login.</li>
+    </ul>
+
+    <h3>3.11 Coin Store / StoreKit purchases</h3>
+    <div class="path">
+      <strong>Path:</strong> Header coins button, Profile → Coin Store, or “Not enough coins” → <em>Coin Store</em> → tap a coin pack → Apple purchase sheet → verified transaction credits coins locally.
+    </div>
+    <ul>
+      <li>Product identifiers are static App Store product IDs (for example <code>com.ripora.coins.50</code> and related tiers).</li>
+      <li>Purchase, receipt validation context, and payment method are handled by Apple. Ripora receives product/transaction metadata needed to credit consumable coins on device and finish the transaction.</li>
+      <li>Ripora listens for StoreKit transaction updates at launch so interrupted purchases can still be completed locally.</li>
+      <li>We do not receive your full credit card number or banking password.</li>
+    </ul>
+
+    <h2>4. Permissions reference</h2>
+    <table style="width:100%; border-collapse:collapse;">
+      <tr><td style="padding:8px 0;"><strong>Camera</strong></td><td>Optional reference/session stills. Path: Shows → Edition Still Workshop → Camera; or Session Media → Camera.</td></tr>
+      <tr><td style="padding:8px 0;"><strong>Photo Library</strong></td><td>Optional still selection. Path: Shows → Edition Still Workshop → Photo Library; or Session Media → Photo Library.</td></tr>
+      <tr><td style="padding:8px 0;"><strong>Microphone</strong></td><td>Voice notes and speech input. Path: Shows search mic; Edition note mic; Viewers catch-up note mic; Session Media → Microphone / Speech.</td></tr>
+      <tr><td style="padding:8px 0;"><strong>Speech Recognition</strong></td><td>Dictate text into fields / transcripts. Same mic paths as above after Microphone is allowed.</td></tr>
+      <tr><td style="padding:8px 0;"><strong>Notifications</strong></td><td>Optional system dialog when first entering home. No ongoing push campaign from Ripora.</td></tr>
+      <tr><td style="padding:8px 0;"><strong>Tracking (ATT)</strong></td><td>Not used for advertising tracking.</td></tr>
+    </table>
+    <p>You can revoke permissions anytime in iOS Settings → Ripora. If a feature is denied, Ripora may offer an alert with a shortcut to open Settings.</p>
+
+    <h2>5. Third parties and processing outside Ripora</h2>
+    <ul>
+      <li><strong>Apple</strong>: operating system permission dialogs; StoreKit commerce; optionally Speech Recognition processing under Apple’s terms; system mail / Safari when you leave the app.</li>
+      <li><strong>Open-source libraries packaged with the app</strong> (for example SnapKit, Kingfisher, IQKeyboardManagerSwift, SVProgressHUD) support UI/layout, image display, keyboard, and progress HUD. They are not used as advertising trackers in Ripora.</li>
+      <li><strong>Legal hosting</strong>: this Privacy Policy and Terms page may be hosted on GitHub Pages at the static URLs embedded in the app. Loading the page may involve the host’s standard web logs (IP, user agent) under that host’s practices.</li>
+    </ul>
+
+    <h2>6. Retention and deletion</h2>
+    <ul>
+      <li>Local records remain until you delete them, use <em>Delete Local Data</em>, or uninstall the app (uninstall removes the app sandbox).</li>
+      <li>Temporary audio used for a short recording may live in the device temporary directory until cleared by the system or app lifecycle.</li>
+      <li>Apple retains purchase records according to Apple’s policies; Ripora only keeps what is needed locally to credit coins and avoid double-crediting.</li>
+    </ul>
+
+    <h2>7. Children</h2>
+    <p>Ripora is intended for general audiences coordinating family viewing. Do not use the app to upload children’s personal information to third parties. Local family aliases and notes remain under the device owner’s control. If you believe a child has provided personal information inappropriately through a path that leaves the device (for example an email you send to support), contact us so we can help you delete correspondence on our side if applicable.</p>
+
+    <h2>8. International users</h2>
+    <p>Because data is primarily stored on your device, it remains wherever the device is located. If you contact support by email, the message is processed where our support mailbox is hosted.</p>
+
+    <h2>9. Changes to this Policy</h2>
+    <p>We may update this Privacy Policy to reflect product or legal changes. The “Last updated” date at the top will change. Continued use of Ripora after an update means you acknowledge the revised Policy.</p>
+
+    <h2>10. Contact</h2>
+    <p>Privacy questions: <a href="mailto:support@ripora.app">support@ripora.app</a></p>
+    <p>Related document: <a href="https://ripora1.github.io/Ripora-legal/terms.html">Terms of Use</a></p>
+  </div>
+</body>
+</html>
